@@ -84,19 +84,70 @@ ul{padding-left:20px;color:#dce5ef}.footer{border-top:1px solid var(--line);padd
 <script>
 const tabs=[...document.querySelectorAll('.tab')];
 tabs.forEach(b=>b.addEventListener('click',()=>{tabs.forEach(x=>x.classList.toggle('active',x===b));['start','coach','market'].forEach(id=>document.getElementById(id).classList.toggle('hidden',id!==b.dataset.tab));}));
-function ideasFor(skills,transport,budget){
- const s=skills.toLowerCase(), ideas=[];
- if(/phone|android|computer|tech|printer|website|email|software/.test(s)) ideas.push(['Basic tech setup help','Offer help setting up phones, email, printers or basic computer tasks. Begin with one task you know how to do safely.','Make a short list of exactly what you can support; ask people you know if they need that help.']);
- if(/clean|organ|yard|lawn|move|furniture|paint|handyman/.test(s)) ideas.push(['A small home-help service','Offer one clearly defined task such as organizing a closet, light cleaning or yard cleanup.','Describe the task, service area and estimated time. Avoid jobs needing licenses or specialist skills.']);
- if(/cook|bake|food|meal/.test(s)) ideas.push(['Food-related service idea','Explore permitted options such as meal planning or custom baking, checking local food rules before selling prepared food.','Check Ohio and local food-safety requirements before accepting orders.']);
- if(/video|edit|music|design|photo|social|write/.test(s)) ideas.push(['A simple digital service','Offer short-form video edits, basic graphics, captions, or document formatting using tools you already have.','Create one sample using your own material and show it to potential clients.']);
- if(transport==='car') ideas.push(['Local pickup or delivery help','If insured and legally permitted, consider small local errands or delivery work.','Check insurance, platform rules, vehicle costs and local requirements first.']);
- if(!ideas.length) ideas.push(['A simple help-for-hire service','Think of one task friends, neighbors or local businesses regularly ask others to do. Package it as a small, specific service.','List five tasks you can do confidently, then ask three people which one they would pay to have done.']);
- ideas.push(['Sell a skill online','Offer a small remote service such as research, proofreading, simple admin help or customer support if it matches your abilities.','Write a one-sentence offer and prepare a sample. Never pay upfront to access a supposed job.']);
- if(Number(budget)===0) ideas.push(['No-cost first-customer test','Use free community networks, word of mouth and a simple written service description. Do not buy inventory or paid ads before testing demand.','Contact people you already know and ask whether they need the service or know someone who does.']);
- return ideas.slice(0,4);
+function ideasFor(skills, transport, budget) {
+  const s = skills.toLowerCase();
+  const ideas = [];
+
+  if (/washing machine|washer|dryer|appliance repair/.test(s)) {
+    ideas.push([
+      'Find Washing Machine Repair Customers',
+      'Target homeowners, landlords, apartment managers and property maintenance companies that need appliance repairs.',
+      'Contact 10 local landlords or property managers. Introduce your repair service and ask if they need a dependable repair technician.'
+    ]);
+
+    ideas.push([
+      'Advertise Your Repair Business for Free',
+      'Use Facebook community groups, Nextdoor and your Google Business Profile to let nearby customers find your service.',
+      'Create a free business listing with your service area, phone number, services and business hours. Ask satisfied customers for honest reviews.'
+    ]);
+
+    ideas.push([
+      'Build a Repair Price List',
+      'Offer a clearly explained diagnostic fee, labor estimate and parts estimate. Compare local repair prices before setting your rates.',
+      'Write down your diagnostic charge, labor charge and parts policy. Give customers a written estimate before beginning repairs.'
+    ]);
+
+    ideas.push([
+      'Get Repair Jobs Without a Vehicle',
+      'Start with customers within walking distance or arrange transportation for larger jobs. Ask customers to provide the appliance model number before scheduling.',
+      'Offer appointments in a small service area first. Arrange transportation and confirm the job before traveling.'
+    ]);
+
+    ideas.push([
+      'Work Toward Your First $500',
+      'Build your income through completed repair jobs, repeat customers and referrals. Track revenue, parts, transportation and other expenses.',
+      'Set a weekly target. Contact 10 potential customers, follow up with interested people and record every completed job.'
+    ]);
+
+  } else {
+    ideas.push([
+      'Find Your First Customers',
+      'Identify homeowners, local businesses and community members who need your service.',
+      'Contact 10 potential customers and ask whether they need help.'
+    ]);
+
+    ideas.push([
+      'Advertise Your Services',
+      'Use free community groups, referrals and local business listings.',
+      'Create a simple advertisement explaining your service and contact information.'
+    ]);
+
+    ideas.push([
+      'Set Your Prices',
+      'Research local competitors and calculate your time, materials and expenses.',
+      'Create a simple price list and provide written estimates.'
+    ]);
+
+    ideas.push([
+      'Build Repeat Business',
+      'Provide reliable service and ask satisfied customers for referrals.',
+      'Follow up with customers and keep a record of completed work.'
+    ]);
+  }
+
+  return ideas;
 }
-document.getElementById('planner').addEventListener('submit',e=>{
+ document.getElementById('planner').addEventListener('submit',e=>{
  e.preventDefault();
  const skills=document.getElementById('skills').value.trim(), transport=document.getElementById('transport').value, budget=document.getElementById('budget').value, hours=document.getElementById('hours').value, goal=document.getElementById('goal').value;
  const box=document.getElementById('results');
